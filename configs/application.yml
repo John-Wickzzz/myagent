@@ -1,0 +1,35 @@
+# 应用配置
+app:
+  name: myagent
+  env: dev  # dev / prod
+  port: 8080
+
+# 数据库配置
+database:
+  host: localhost
+  port: 3306
+  user: agent_user
+  password: agent123
+  dbname: agent_db
+  charset: utf8mb4
+  parseTime: true
+  loc: Local
+
+# Redis 配置
+redis:
+  addr: localhost:6379
+  password: ""
+  db: 0
+
+# LLM 配置（兼容 OpenAI 协议）
+llm:
+  api_key: ${QWEN_API_KEY}  # 支持环境变量替换
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model: qwen-plus
+  temperature: 0.7
+
+# Embedding 配置
+embedding:
+  api_key: ${QWEN_API_KEY}
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model: text-embedding-v2
